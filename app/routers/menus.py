@@ -8,7 +8,6 @@ from sqlmodel import Session, select
 from ..auth import current_user
 from ..db import get_session
 from ..models import Meal, MealPresence, User
-from ..queries import users_by_id
 from ..templating import DAYS, MONTHS, render, today
 
 router = APIRouter(prefix="/menus")
@@ -71,7 +70,7 @@ def propose(
     try:
         when = dt.date.fromisoformat(day)
     except ValueError:
-        raise HTTPException(400, "Date invalide")
+        raise HTTPException(400, "Date invalide") from None
     if when not in _window(today(request)) or not (1 <= len(dish) <= 80):
         raise HTTPException(400, "Menu invalide")
     meal = db.exec(select(Meal).where(Meal.day == when)).first()

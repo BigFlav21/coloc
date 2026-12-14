@@ -116,7 +116,7 @@ def create_event(
         when = dt.date.fromisoformat(day)
         at = dt.time.fromisoformat(start) if start else None
     except ValueError:
-        raise HTTPException(400, "Date ou heure invalide")
+        raise HTTPException(400, "Date ou heure invalide") from None
     db.add(Event(type=ev_type, title=title, day=when, start=at, details=details.strip()[:200], author_id=user.id))
     db.commit()
     return RedirectResponse(f"/?m={when:%Y-%m}", status_code=303)

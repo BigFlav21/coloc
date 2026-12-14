@@ -7,3 +7,12 @@ requires-python = ">=3.11"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+# FastAPI déclare ses dépendances avec Depends() dans les valeurs par défaut.
+ignore = ["B008", "E501"]  # E501 : longueur des lignes laissée libre
