@@ -80,12 +80,14 @@ cp .env.example .env        # puis renseigner COLOC_SECRET_KEY
 2. construction de l'image Docker et test de fumée (conteneur non-root en lecture seule, `/healthz` et `/login` doivent répondre) ;
 3. sur `main` uniquement : publication de l'image sur `ghcr.io/bigflav21/coloc` avec les tags `main` et `sha-<commit>`.
 
-**CD** : le serveur n'est pas joignable depuis GitHub, c'est donc lui qui va chercher les nouvelles versions. Une tâche cron de l'utilisateur (sans sudo) lance `scripts/deploy.sh` toutes les 5 minutes. Quand l'image `main` a changé, le script :
+**CD** : le serveur n'est pas joignable depuis GitHub, c'est donc lui qui va chercher les nouvelles versions. Une tâche cron de l'utilisateur (sans sudo) lance `scripts/deploy.sh` chaque minute, et le script vérifie l'image toutes les 30 s (`COLOC_POLL_INTERVAL`), car cron ne descend pas sous la minute. Une vérification sans changement ne fait qu'interroger le registre et n'écrit rien dans le journal. Quand l'image `main` a changé, le script :
 
 1. avance le dépôt (`git merge --ff-only`) jusqu'au commit de l'image, pour que `docker-compose.yml` et les scripts correspondent ;
 2. sauvegarde la base dans `data/backups/` (les 14 dernières sont gardées) ;
-3. relance le conteneur sur la nouvelle image et attend qu'il soit `healthy` ;
+3. relance le conteneur sur la nouvelle image et attend qu'il soit `healthy` (quelques secondes grâce au `--start-interval=2s` du `HEALTHCHECK`) ;
 4. sinon, revient à l'image précédente et ne retente plus cette image-là.
+
+Délai entre le merge et la production : environ 1 min 15 s de CI, puis au plus 30 s d'attente et quelques secondes de bascule, soit moins de 2 minutes. Une erreur de registre (réseau, paquet privé) n'est journalisée qu'une fois, puis à son rétablissement. Si git ne peut pas avancer (modifications locales sur le serveur), l'image est ignorée jusqu'à `./scripts/deploy.sh --force`.
 
 Mise en place, une seule fois sur le serveur :
 

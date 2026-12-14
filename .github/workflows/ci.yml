@@ -85,6 +85,15 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8000/healthz
           curl -fsS -o /dev/null http://127.0.0.1:8000/login
+          # Le HEALTHCHECK (--start-interval=2s) doit passer à healthy en quelques secondes :
+          # c'est ce qu'attend scripts/deploy.sh avant de valider un déploiement.
+          for i in $(seq 15); do
+            status="$(docker inspect -f '{{.State.Health.Status}}' coloc-ci)"
+            [ "$status" = healthy ] && echo "healthy après ~${i}s" && exit 0
+            sleep 1
+          done
+          echo "état de santé : $status (attendu : healthy en moins de 15 s)" >&2
+          exit 1
 
       - name: Logs du conteneur
         if: failure()
