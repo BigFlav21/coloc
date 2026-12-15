@@ -64,7 +64,7 @@ jobs:
             type=raw,value=main,enable={{is_default_branch}}
 
       - name: Construction
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           load: true
@@ -110,7 +110,7 @@ jobs:
       # Reprend le cache de l'étape « Construction » : rien n'est reconstruit.
       - name: Publication
         if: env.PUBLISH == 'true'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
