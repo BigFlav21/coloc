@@ -1,0 +1,15 @@
+# Propose chaque mois des PR pour les actions GitHub et l'image Python de base.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # On reste sur Python 3.12 ; seuls les correctifs de l'image sont proposés.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

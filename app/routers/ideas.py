@@ -7,7 +7,6 @@ from sqlmodel import Session, select
 from ..auth import current_user
 from ..db import get_session
 from ..models import Idea, IdeaVote, User
-from ..queries import users_by_id
 from ..templating import render
 
 router = APIRouter(prefix="/idees")
