@@ -9,7 +9,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from .auth import AuthRedirect, LoginLimiter
 from .config import DEFAULT_SECRET, Settings
 from .db import init_db, make_engine
-from .routers import auth, courses, home, ideas, menus
+from .routers import assistant, auth, courses, home, ideas, menus
 from .templating import BASE_DIR
 
 UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
@@ -63,7 +63,7 @@ def create_app(settings: Settings | None = None, engine=None) -> FastAPI:
         return {"status": "ok"}
 
     app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
-    for module in (auth, home, menus, courses, ideas):
+    for module in (auth, home, menus, courses, ideas, assistant):
         app.include_router(module.router)
     return app
 

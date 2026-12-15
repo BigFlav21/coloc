@@ -245,3 +245,10 @@ button.link { padding: 0; cursor: pointer; }
 .field textarea, .field input[type=date], .field input[type=time] { padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .type-pick button { cursor: pointer; }
 .cal-day.empty { visibility: hidden; }
+
+/* Assistant */
+.chat-log { display: flex; flex-direction: column; gap: 8px; min-height: 40vh; max-height: 60vh; overflow-y: auto; margin-bottom: 12px; }
+.msg { max-width: 85%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.msg.assistant { align-self: flex-start; background: var(--bg); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.pending { color: var(--muted); }

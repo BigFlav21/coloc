@@ -5,6 +5,8 @@ from zoneinfo import ZoneInfo
 from fastapi import Request
 from fastapi.templating import Jinja2Templates
 
+from . import llm
+
 BASE_DIR = Path(__file__).parent
 
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -40,4 +42,5 @@ def today(request: Request) -> date:
 def render(request: Request, name: str, status_code: int = 200, **context):
     context.setdefault("user", None)
     context.setdefault("today", today(request))
+    context.setdefault("assistant_on", llm.allowed(request.app.state.settings, context["user"]))
     return templates.TemplateResponse(request, name, context, status_code=status_code)
