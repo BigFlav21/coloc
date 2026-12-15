@@ -8,6 +8,7 @@ Application web pour organiser une colocation : agenda commun, menus de la semai
 - **Menus** : qui cuisine chaque soir de la semaine, et qui mange.
 - **Courses** : liste partagée par rayon, avec cases à cocher.
 - **Idées** : propositions d'activités avec votes.
+- **Assistant** (facultatif) : page `/assistant`, un chat simple branché sur une API compatible OpenAI. La conversation n'est pas enregistrée.
 - **Comptes** : PIN temporaire à changer à la première connexion, blocage après 5 échecs.
 
 ## Stack
@@ -49,6 +50,10 @@ Variables d'environnement (voir `.env.example`) :
 | `COLOC_PORT` | port publié sur `127.0.0.1` par docker compose | `8321` |
 | `COLOC_DATABASE_URL` | URL de la base | `sqlite:///./data/coloc.db` |
 | `COLOC_TIMEZONE` | fuseau horaire | `Europe/Paris` |
+| `COLOC_LLM_BASE_URL` | URL de l'API de l'assistant (compatible OpenAI, se termine par `/v1`) ; vide = assistant désactivé | vide |
+| `COLOC_LLM_API_KEY` | clé de cette API | vide |
+| `COLOC_LLM_MODEL` | modèle demandé | `coloc-chat` |
+| `COLOC_LLM_USERS` | prénoms autorisés, séparés par des virgules ; vide = tous les utilisateurs connectés | vide |
 
 ## Déploiement avec Docker
 

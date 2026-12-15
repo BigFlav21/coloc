@@ -11,3 +11,10 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     session_days: int = 90
     timezone: str = "Europe/Paris"
+    # Assistant (API compatible OpenAI, ici la passerelle Ollama du PC de Flav via Tailscale).
+    # Sans URL ni clé, l'assistant est désactivé.
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = "coloc-chat"
+    # Prénoms autorisés, séparés par des virgules ; vide = tous les utilisateurs connectés.
+    llm_users: str = ""

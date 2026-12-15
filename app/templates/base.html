@@ -17,6 +17,7 @@
 <header class="top">
   <div class="brand">la<span>coloc</span></div>
   <div class="me">
+    {% if assistant_on %}<a class="link" href="/assistant">Assistant</a>{% endif %}
     <a class="link" href="/pin">Mon PIN</a>
     <form method="post" action="/logout" class="inline"><button class="link">Déconnexion</button></form>
     <span class="av" style="background:{{ user.color }}">{{ user.initial }}</span>
