@@ -1,14 +1,22 @@
 # Propose chaque mois des PR pour les actions GitHub et l'image Python de base.
+# Toutes les mises à jour d'un même écosystème sont regroupées dans une seule PR
+# (donc un seul passage de CI et un seul déploiement).
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: monthly
+    groups:
+      docker:
+        patterns: ["*"]
     ignore:
       # On reste sur Python 3.12 ; seuls les correctifs de l'image sont proposés.
       - dependency-name: python
