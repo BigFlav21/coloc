@@ -1,4 +1,6 @@
+import hashlib
 from datetime import date, datetime, time
+from functools import cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -28,6 +30,17 @@ def hm(t: time | None) -> str:
     return "" if t is None else f"{t.hour}h{t.minute:02d}"
 
 
+@cache
+def static(name: str) -> str:
+    """Adresse d'un fichier statique, qui change avec son contenu.
+
+    Cloudflare et les navigateurs gardent les CSS et JS plusieurs heures.
+    """
+    digest = hashlib.sha256((BASE_DIR / "static" / name).read_bytes()).hexdigest()[:10]
+    return f"/static/{name}?v={digest}"
+
+
+templates.env.globals["static"] = static
 templates.env.filters["month_year"] = month_year
 templates.env.filters["dow"] = dow_short
 templates.env.filters["hm"] = hm
