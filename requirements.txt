@@ -6,3 +6,4 @@ python-multipart>=0.0.9
 itsdangerous>=2.2
 pydantic-settings>=2.4
 tzdata
+markdown-it-py>=3.0

@@ -10,8 +10,9 @@
       <p class="muted" id="chat-empty">Pose une question pour commencer.</p>
     </div>
     <form id="chat-form" class="add-row">
-      <input id="chat-input" name="message" maxlength="2000" placeholder="Ton message…" autocomplete="off" required>
+      <textarea id="chat-input" name="message" rows="1" maxlength="2000" placeholder="Ton message…" required></textarea>
       <button class="btn primary" id="chat-send">Envoyer</button>
+      <button class="btn" id="chat-stop" type="button" hidden>⏸ Stop</button>
     </form>
     <p id="chat-error" class="err" hidden></p>
   </div>

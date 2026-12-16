@@ -10,6 +10,7 @@ from .models import User
 TIMEOUT = 90  # Cloudflare coupe une requête au bout de 100 s.
 MAX_MESSAGES = 20
 MAX_CHARS = 2000
+MAX_REPLY_CHARS = 8000  # anciennes réponses renvoyées dans l'historique
 
 
 class LLMError(Exception):
@@ -38,7 +39,9 @@ def clean_history(raw) -> list[dict]:
         content = m.get("content")
         if not isinstance(content, str) or not content.strip():
             raise ValueError("Message vide.")
-        if len(content) > MAX_CHARS:
+        if m["role"] == "assistant":
+            content = content[:MAX_REPLY_CHARS]
+        elif len(content) > MAX_CHARS:
             raise ValueError(f"Message trop long ({MAX_CHARS} caractères maximum).")
         messages.append({"role": m["role"], "content": content})
     if messages[-1]["role"] != "user":
