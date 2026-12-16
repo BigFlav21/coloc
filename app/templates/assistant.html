@@ -16,6 +16,14 @@
     </form>
     <p id="chat-error" class="err" hidden></p>
   </div>
+
+  <div class="card">
+    <h2>Mes fichiers</h2>
+    <p class="muted">L'assistant peut lire et écrire dans ce dossier, sans demander de confirmation.</p>
+    <ul id="chat-files">
+      {% for f in files %}<li><a href="/assistant/files/{{ f|urlencode }}" download>{{ f }}</a></li>{% endfor %}
+    </ul>
+  </div>
 </section>
 <script src="{{ static('chat.js') }}" defer></script>
 {% endblock %}

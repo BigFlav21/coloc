@@ -12,6 +12,7 @@ RUN useradd --system --uid 10001 coloc && mkdir /data && chown coloc /data
 USER coloc
 
 ENV COLOC_DATABASE_URL=sqlite:////data/coloc.db
+ENV COLOC_FILES_DIR=/data/assistant-fichiers
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --start-interval=2s --retries=3 \

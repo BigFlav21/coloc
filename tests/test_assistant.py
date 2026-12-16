@@ -8,13 +8,6 @@ from app import llm, markdown
 HISTORY = {"messages": [{"role": "user", "content": "Bonjour"}]}
 
 
-@pytest.fixture
-def enabled(app):
-    s = app.state.settings
-    s.llm_base_url, s.llm_api_key, s.llm_model = "http://llm.test/v1", "k" * 40, "coloc-chat"
-    return s
-
-
 def test_disabled_by_default(client):
     assert client.get("/assistant").status_code == 404
     assert client.post("/assistant", json=HISTORY).status_code == 404
@@ -41,13 +34,13 @@ def test_user_allowlist(client, other, enabled):
 def test_send(client, enabled, monkeypatch):
     seen = {}
 
-    def fake(settings, messages):
+    def fake(settings, messages, workspace=None):
         seen["messages"] = messages
         return "Salut !"
 
     monkeypatch.setattr(llm, "complete", fake)
     r = client.post("/assistant", json=HISTORY)
-    assert r.status_code == 200 and r.json() == {"reply": "Salut !", "html": "<p>Salut !</p>\n"}
+    assert r.status_code == 200 and r.json() == {"reply": "Salut !", "html": "<p>Salut !</p>\n", "files": []}
     assert seen["messages"] == HISTORY["messages"]
 
 
@@ -71,7 +64,7 @@ def test_history_is_truncated():
 
 
 def test_llm_error_is_shown(client, enabled, monkeypatch):
-    def boom(settings, messages):
+    def boom(settings, messages, workspace=None):
         raise llm.LLMError("L'assistant est injoignable.")
 
     monkeypatch.setattr(llm, "complete", boom)

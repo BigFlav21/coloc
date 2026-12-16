@@ -25,6 +25,18 @@
   input.addEventListener("input", resize);
   stop.addEventListener("click", () => controller?.abort());
 
+  function showFiles(names) {
+    document.getElementById("chat-files").replaceChildren(...names.map(name => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `/assistant/files/${encodeURIComponent(name)}`;
+      a.download = name;
+      a.textContent = name;
+      li.appendChild(a);
+      return li;
+    }));
+  }
+
   function bubble(role, text) {
     document.getElementById("chat-empty")?.remove();
     const p = document.createElement("div");
@@ -61,6 +73,7 @@
       // HTML produit par le serveur (app/markdown.py), qui échappe tout HTML venant du modèle.
       pending.innerHTML = data.html;
       pending.classList.remove("pending");
+      if (data.files) showFiles(data.files);
       log.scrollTop = log.scrollHeight;
       history.push({ role: "assistant", content: data.reply });
     } catch (err) {
