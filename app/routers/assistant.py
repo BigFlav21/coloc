@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, JSONResponse
 
-from .. import llm
+from .. import llm, markdown
 from ..auth import current_user
 from ..models import User
 from ..templating import render
@@ -33,4 +33,4 @@ async def send(request: Request, user: User = Depends(current_user)):
         reply = await run_in_threadpool(llm.complete, request.app.state.settings, messages)
     except llm.LLMError as exc:
         return JSONResponse({"error": str(exc)}, status_code=502)
-    return {"reply": reply}
+    return {"reply": reply, "html": markdown.render(reply)}

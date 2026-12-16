@@ -3,7 +3,7 @@ import urllib.error
 
 import pytest
 
-from app import llm
+from app import llm, markdown
 
 HISTORY = {"messages": [{"role": "user", "content": "Bonjour"}]}
 
@@ -47,7 +47,7 @@ def test_send(client, enabled, monkeypatch):
 
     monkeypatch.setattr(llm, "complete", fake)
     r = client.post("/assistant", json=HISTORY)
-    assert r.status_code == 200 and r.json() == {"reply": "Salut !"}
+    assert r.status_code == 200 and r.json() == {"reply": "Salut !", "html": "<p>Salut !</p>\n"}
     assert seen["messages"] == HISTORY["messages"]
 
 
@@ -121,3 +121,20 @@ def test_complete_errors(enabled, monkeypatch, exc, message):
     monkeypatch.setattr(llm.urllib.request, "urlopen", fake_urlopen)
     with pytest.raises(llm.LLMError, match=message):
         llm.complete(enabled, HISTORY["messages"])
+
+
+def test_markdown_render():
+    html = markdown.render("**gras**\n\n- un\n\n```\ncode\n```\n\n| a |\n|---|\n| 1 |")
+    for tag in ("<strong>gras</strong>", "<li>un</li>", "<pre><code>", "<table>"):
+        assert tag in html
+
+
+def test_markdown_is_safe():
+    html = markdown.render("<img src=x onerror=alert(1)> [a](javascript:alert(1)) ![b](http://evil.test/p.png)")
+    assert "<img" not in html and 'href="javascript' not in html
+    assert 'rel="noopener noreferrer"' in markdown.render("[c](https://example.com)")
+
+
+def test_long_reply_stays_in_history():
+    raw = [{"role": "user", "content": "a"}, {"role": "assistant", "content": "x" * 9000}, {"role": "user", "content": "b"}]
+    assert len(llm.clean_history(raw)[1]["content"]) == llm.MAX_REPLY_CHARS

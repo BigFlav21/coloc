@@ -165,7 +165,7 @@ nav.tabs a.active { color: var(--accent); }
 
 /* Courses & idées */
 .add-row { display: flex; gap: 8px; margin-bottom: 12px; }
-.add-row input, .field input, .field select {
+.add-row input, .add-row textarea, .field input, .field select {
   flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--line);
   border-radius: 12px; background: var(--surface);
 }
@@ -252,3 +252,17 @@ button.link { padding: 0; cursor: pointer; }
 .msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
 .msg.assistant { align-self: flex-start; background: var(--bg); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
 .msg.pending { color: var(--muted); }
+#chat-input { flex: 1; min-width: 0; max-height: 160px; resize: none; font: inherit; }
+.chat .btn[hidden] { display: none; }
+.chat .add-row { align-items: flex-end; }
+.msg.assistant { white-space: normal; }
+.msg > :first-child { margin-top: 0; }
+.msg > :last-child { margin-bottom: 0; }
+.msg :is(p, ul, ol, pre, table, blockquote) { margin: 8px 0; }
+.msg :is(h1, h2, h3, h4) { margin: 12px 0 6px; font-size: 1.05em; }
+.msg :is(ul, ol) { padding-left: 20px; }
+.msg pre { overflow-x: auto; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; white-space: pre; overflow-wrap: normal; }
+.msg code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; }
+.msg table { display: block; overflow-x: auto; border-collapse: collapse; }
+.msg :is(th, td) { border: 1px solid var(--line); padding: 4px 8px; }
+.msg blockquote { padding-left: 10px; border-left: 3px solid var(--line); color: var(--muted); }
