@@ -18,3 +18,5 @@ class Settings(BaseSettings):
     llm_model: str = "coloc-chat"
     # Prénoms autorisés, séparés par des virgules ; vide = tous les utilisateurs connectés.
     llm_users: str = ""
+    # Dossiers de l'assistant : un sous-dossier par coloc.
+    files_dir: str = "./data/assistant-fichiers"

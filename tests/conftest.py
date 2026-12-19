@@ -50,3 +50,11 @@ def other(app, db):
     c = make_client(app)
     assert login(c, db, "Léa").status_code == 303
     return c
+
+
+@pytest.fixture
+def enabled(app, tmp_path):
+    s = app.state.settings
+    s.files_dir = str(tmp_path)
+    s.llm_base_url, s.llm_api_key, s.llm_model = "http://llm.test/v1", "k" * 40, "coloc-chat"
+    return s
