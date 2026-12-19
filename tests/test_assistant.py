@@ -97,7 +97,8 @@ def test_complete_calls_openai_api(enabled, monkeypatch):
     assert llm.complete(enabled, HISTORY["messages"]) == "Réponse"
     assert sent["url"] == "http://llm.test/v1/chat/completions"
     assert sent["auth"] == "Bearer " + "k" * 40
-    assert sent["body"] == {"model": "coloc-chat", "messages": HISTORY["messages"]}
+    system = {"role": "system", "content": llm.SYSTEM_PROMPT}
+    assert sent["body"] == {"model": "coloc-chat", "messages": [system, *HISTORY["messages"]]}
 
 
 @pytest.mark.parametrize("exc, message", [
